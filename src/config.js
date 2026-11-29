@@ -1,33 +1,26 @@
 // ─────────────────────────────────────────────────────────────
-//  LAPTOP CONFIG — the only file you should need to edit.
-//
-//  Open the site with  http://localhost:5173/?debug=1  to see the
-//  names of every object inside your Spline scene, then type the
-//  right names below.
+//  LAPTOP CONFIG
+//  Open  https://YOUR-SITE/?debug=1  (or localhost:5173/?debug=1)
+//  to see your Spline object names and to tune the values below
+//  live with sliders. Copy the numbers it shows back into this file.
 // ─────────────────────────────────────────────────────────────
 
-// Your hosted Spline scene (used when no local file is found).
 export const SCENE_URL =
   'https://prod.spline.design/k99eC1wdosTd7beB/scene.splinecode'
 
-// If you export the scene and put it at  public/scene.splinecode
-// the site will use that local file instead of the hosted URL.
+// Optional local export: public/scene.splinecode (used first if present).
 export const LOCAL_SCENE = '/scene.splinecode'
 
 export const NAMES = {
-  // Object that rotates to open the laptop (the lid / screen part).
-  lid: 'Lid',
-  // Object for the screen surface (camera flies toward this point).
-  screen: 'Screen',
-  // Optional: an object hidden while closed, shown when open
-  // (e.g. a glowing screen plane). Leave '' if you don't have one.
-  screenOn: '',
-  // Spline camera. "Camera" is the default name in Spline.
-  camera: 'Camera',
+  lid: 'Lid',          // the part that rotates open (the screen half)
+  screen: 'Screen',    // the display surface
+  camera: 'Camera',    // Spline camera (default name)
+  // Objects hidden while closed and shown when open (glow plane, light…).
+  // Example: ['ScreenGlow', 'ScreenLight']. Leave [] if none.
+  screenOn: [],
 }
 
-// Matching is also done loosely, so "Laptop Lid", "lid_01" etc. will
-// be found if the exact names above are not.
+// Used only if the exact names above are not found.
 export const LOOSE_MATCH = {
   lid: /lid|top|display|screen_?part/i,
   screen: /screen|display/i,
@@ -35,23 +28,25 @@ export const LOOSE_MATCH = {
 }
 
 export const LID = {
-  axis: 'x',        // 'x' | 'y' | 'z' — hinge axis in your Spline scene
-  openDelta: -1.9,  // radians added to the closed rotation (~ -109°). Flip the sign if it opens the wrong way.
+  axis: 'x',        // hinge axis: 'x' | 'y' | 'z'
+  openDelta: -1.9,  // radians added to the closed rotation. Flip sign if it opens backwards.
   duration: 2000,   // ms
 }
 
 export const CAMERA = {
-  enabled: true,
-  flyFraction: 0.72, // 0–1: how far the camera travels toward the screen
-  duration: 2400,    // ms
-  delayAfterOpen: 700,
+  zoomTo: 2.6,                    // Spline camera zoom at the end (1 = start)
+  pan: { x: 0, y: 0, z: 0 },      // camera move so the screen ends up centred
+  duration: 2600,                 // ms
+  delayAfterOpen: 600,            // ms pause once the screen is lit
+  dollyIfNoZoom: 0.6,             // fallback: fraction to fly forward if setZoom is unavailable
 }
 
-// If you already built the open animation inside Spline, set this
-// to e.g. { type: 'mouseDown', object: 'Laptop' } and the code
-// will trigger it. Otherwise leave null.
-export const SPLINE_OPEN_EVENT = null
+// How big the screen looks on the display at the end of the zoom, as % insets.
+// The portfolio grows out of this rectangle to fill the whole window.
+export const SCREEN_INSET = { top: 14, right: 18, bottom: 20, left: 18 }
 
-// true  = clicking/tapping anywhere on the 3D stage opens the laptop
-// false = only clicking the laptop itself (needs correct object names)
-export const CLICK_ANYWHERE = true
+export const EXPAND_DURATION = 1100 // ms
+
+// If you animate inside Spline instead, set e.g.
+// { type: 'mouseDown', object: 'Laptop' } and it will be fired on click.
+export const SPLINE_OPEN_EVENT = null
