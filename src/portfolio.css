@@ -1,0 +1,14 @@
+.pf { min-height: 100%; color: #e9eaee; background: #0d1018; }
+.pf-nav { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px clamp(16px, 4vw, 48px); background: rgba(13,16,24,.85); backdrop-filter: blur(10px); border-bottom: 1px solid #1c2030; }
+.pf-nav nav { display: flex; gap: clamp(10px, 2.5vw, 28px); align-items: center; flex-wrap: wrap; }
+.pf-nav a { color: #aab0c0; text-decoration: none; font-size: .95rem; }
+.pf-nav a:hover, .pf-nav a:focus-visible { color: #fff; outline: none; }
+.pf-nav button { background: transparent; color: #e9eaee; border: 1px solid #2a3042; border-radius: 8px; padding: 8px 12px; font: inherit; font-size: .85rem; cursor: pointer; }
+.pf-nav button:hover, .pf-nav button:focus-visible { border-color: #e9eaee; outline: none; }
+.pf-hero { padding: clamp(56px, 14vh, 140px) clamp(16px, 4vw, 48px) 48px; }
+.pf-hero h1 { margin: 0 0 12px; font-size: clamp(2rem, 7vw, 4.5rem); font-weight: 300; letter-spacing: -.02em; }
+.pf-hero p { margin: 0; color: #aab0c0; font-size: clamp(1rem, 2.4vw, 1.3rem); }
+.pf-sec { padding: 48px clamp(16px, 4vw, 48px); border-top: 1px solid #1c2030; max-width: 900px; }
+.pf-sec h2 { margin: 0 0 10px; font-weight: 400; }
+.pf-sec p { margin: 0; color: #aab0c0; line-height: 1.6; }
+.pf-sec a { color: #9fc2ff; }
